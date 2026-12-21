@@ -515,3 +515,35 @@ export function getTodayPlan(now: Date = new Date()) {
     countdownDays: 0,
   };
 }
+
+/**
+ * Selects the most relevant route leg based on both current date and hour of day.
+ * Example: on Dec 21 after 11:00 (e.g. 15h), jumps directly to CDG → Strasbourg (leg-2)
+ * instead of staying stuck on Paris → CDG (leg-1).
+ */
+export function getCurrentLegId(now: Date = new Date()): string | 'all' {
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  const iso = `${y}-${m}-${d}`;
+  const hour = now.getHours();
+
+  if (iso < TRIP_START_DATE || iso > TRIP_END_DATE) {
+    return 'all';
+  }
+
+  // Multi-leg days split by departure hour
+  if (iso === '2026-12-21') {
+    return hour < 11 ? 'leg-1' : 'leg-2';
+  }
+  if (iso === '2026-12-22') {
+    return hour < 10 ? 'leg-3' : 'leg-4';
+  }
+
+  const exactLeg = ROUTE_LEGS.find((l) => l.date === iso);
+  if (exactLeg) return exactLeg.id;
+
+  // On stationary visit days, highlight the next upcoming departure leg
+  const nextLeg = ROUTE_LEGS.find((l) => l.date > iso);
+  return nextLeg ? nextLeg.id : 'all';
+}

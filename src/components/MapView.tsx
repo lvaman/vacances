@@ -20,13 +20,31 @@ import {
   ROUTE_LEGS,
   TOTAL_DISTANCE_KM,
   formatDuration,
+  getCurrentLegId,
   getTodayPlan,
 } from '../data/tripCore';
 import { FUEL_DATA, RATING_STYLES } from '../data/fuelData';
-import { getCached, setCached } from '../utils/cache';
 import type { RouteLeg } from '../types';
 
-const TRIP_COUNTRY_ISO = new Set(['FRA', 'DEU', 'CZE', 'AUT', 'HUN', 'HRV', 'SVN', 'ITA']);
+type BaseMapStyle = 'topo' | 'osm';
+
+const BASEMAPS: Record<
+  BaseMapStyle,
+  { label: string; url: string; attribution: string; maxZoom: number }
+> = {
+  topo: {
+    label: 'Clair',
+    url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
+    attribution: 'Tiles &copy; Esri &mdash; Garmin, USGS, NGA, OpenStreetMap',
+    maxZoom: 18,
+  },
+  osm: {
+    label: 'Rues',
+    url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+    attribution: '&copy; OpenStreetMap contributors',
+    maxZoom: 19,
+  },
+};
 
 const COUNTRY_ISO_TO_CODE: Record<string, string> = {
   FRA: 'FR',
@@ -45,11 +63,13 @@ export default function MapView() {
   const navigate = useNavigate();
   const mapElRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
+  const tileLayerRef = useRef<L.TileLayer | null>(null);
   const routeLayerRef = useRef<L.LayerGroup | null>(null);
   const fuelLayerRef = useRef<L.LayerGroup | null>(null);
   const borderLayerRef = useRef<L.GeoJSON | null>(null);
 
-  const [selectedLegId, setSelectedLegId] = useState<string | 'all'>('leg-1');
+  const [selectedLegId, setSelectedLegId] = useState<string | 'all'>(() => getCurrentLegId());
+  const [basemap, setBasemap] = useState<BaseMapStyle>('topo');
   const [withTolls, setWithTolls] = useState(true);
   const [showFuelZones, setShowFuelZones] = useState(false);
   const [showBorders, setShowBorders] = useState(true);
@@ -88,11 +108,10 @@ export default function MapView() {
 
     L.control.zoom({ position: 'bottomright' }).addTo(map);
 
-    // Crisp, fast, keyless Voyager basemap
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-      attribution: '&copy; OpenStreetMap &copy; CARTO',
-      subdomains: 'abcd',
-      maxZoom: 19,
+    // Keyless Esri WorldTopoMap basemap (zero API key, zero watermark)
+    tileLayerRef.current = L.tileLayer(BASEMAPS.topo.url, {
+      attribution: BASEMAPS.topo.attribution,
+      maxZoom: BASEMAPS.topo.maxZoom,
     }).addTo(map);
 
     routeLayerRef.current = L.layerGroup().addTo(map);
@@ -217,35 +236,36 @@ export default function MapView() {
       setBordersLoaded(true);
     };
 
-    const cachedBorders = getCached<GeoJSON.FeatureCollection>('borders-v1');
-    if (cachedBorders) {
-      mountGeoJson(cachedBorders);
-      return () => {
-        cancelled = true;
-      };
-    }
-
-    fetch('https://raw.githubusercontent.com/johan/world.geo.json/master/countries.geo.json')
+    // Load our bundled 8-country GeoJSON directly from the repo (~1.9 kB gzipped, instant!)
+    fetch(`${import.meta.env.BASE_URL}europe-borders.geojson`)
       .then((res) => (res.ok ? res.json() : null))
-      .then((geojson) => {
+      .then((geojson: GeoJSON.FeatureCollection | null) => {
         if (cancelled || !geojson?.features) return;
-        const filtered: GeoJSON.FeatureCollection = {
-          type: 'FeatureCollection',
-          features: geojson.features.filter((f: { id?: string }) =>
-            Boolean(f.id && TRIP_COUNTRY_ISO.has(f.id))
-          ),
-        };
-        setCached('borders-v1', filtered, 60 * 24 * 30);
-        mountGeoJson(filtered);
+        mountGeoJson(geojson);
       })
       .catch(() => {
-        // Offline / blocked CDN fallback: silently skip border polygons
+        // Silently skip if unavailable
       });
 
     return () => {
       cancelled = true;
     };
   }, [showBorders, showFuelZones]);
+
+  // Switch basemap tiles (Esri WorldTopoMap vs OpenStreetMap)
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    if (tileLayerRef.current) {
+      map.removeLayer(tileLayerRef.current);
+    }
+    const cfg = BASEMAPS[basemap];
+    tileLayerRef.current = L.tileLayer(cfg.url, {
+      attribution: cfg.attribution,
+      maxZoom: cfg.maxZoom,
+    }).addTo(map);
+    tileLayerRef.current.bringToBack();
+  }, [basemap]);
 
   // Update border styling when fuel zones toggle changes
   useEffect(() => {
@@ -418,7 +438,9 @@ export default function MapView() {
                 : 'Souvenirs du voyage'}
             </div>
             <div className="text-xs font-semibold text-slate-900">
-              {today.legsToday[0]
+              {selectedLeg && today.status === 'active'
+                ? `${selectedLeg.title} (${selectedLeg.dateLabel})`
+                : today.legsToday[0]
                 ? `${today.legsToday[0].title} (${today.legsToday[0].dateLabel})`
                 : `${TOTAL_DISTANCE_KM.toLocaleString('fr-FR')} km · 8 pays`}
             </div>
@@ -468,6 +490,16 @@ export default function MapView() {
           >
             <Globe className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">Frontières</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setBasemap((b) => (b === 'topo' ? 'osm' : 'topo'))}
+            className="flex items-center gap-1.5 rounded-xl border border-white/80 bg-white/92 px-2.5 py-2 text-xs font-semibold text-slate-700 shadow-md backdrop-blur-md transition hover:bg-white active:scale-[0.97]"
+            title="Changer le fond de carte (Clair / Rues OSM)"
+          >
+            <Layers className="h-3.5 w-3.5 text-slate-600" />
+            <span>{basemap === 'topo' ? 'Clair' : 'Rues'}</span>
           </button>
         </div>
       </div>
