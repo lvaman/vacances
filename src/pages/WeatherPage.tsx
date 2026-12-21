@@ -49,8 +49,8 @@ export default function WeatherPage() {
         Météo du road trip & historique
       </h1>
       <p className="mt-1 text-sm text-slate-600">
-        Prévisions en direct via Open-Meteo (mise en cache 45 min) + température historique observée à
-        la même date l’an dernier.
+        Prévisions jusqu’au <strong>3 janvier 2027</strong> (scroll horizontal sur chaque ville) via
+        Open-Meteo + repère historique de l’an dernier.
       </p>
 
       <div className="mt-6 grid gap-4 md:grid-cols-2">
@@ -81,7 +81,7 @@ export default function WeatherPage() {
                 <div className="h-16 animate-pulse rounded-xl bg-slate-100" />
               ) : entry?.live?.length ? (
                 <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1">
-                  {entry.live.slice(0, 6).map((d) => {
+                  {entry.live.map((d) => {
                     const info = weatherCodeToFr(d.weatherCode);
                     const isVisit = city.visitDates.includes(d.date);
                     return (

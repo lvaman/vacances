@@ -11,6 +11,8 @@ import {
   UtensilsCrossed,
   AlertCircle,
   Clock,
+  CakeSlice,
+  BookOpen,
 } from 'lucide-react';
 import { CITY_BY_SLUG, CITIES } from '../data/tripCore';
 import { CITY_DETAILS } from '../data/cityDetails';
@@ -74,6 +76,8 @@ export default function CityDetailPage() {
   const cityDishes = DISHES.filter(
     (d) => d.cities.includes(city.id) || d.countryCode === city.countryCode
   );
+  const savoryDishes = cityDishes.filter((d) => d.type !== 'Dessert' && d.type !== 'Boisson');
+  const dessertDishes = cityDishes.filter((d) => d.type === 'Dessert' || d.type === 'Boisson');
   const langGuide = LANGUAGE_GUIDES.find((g) => g.countryCode === city.countryCode);
   const currentIdx = CITIES.findIndex((c) => c.id === city.id);
   const nextCity = CITIES[(currentIdx + 1) % CITIES.length];
@@ -136,6 +140,15 @@ export default function CityDetailPage() {
           <div className="grid gap-4 p-5 sm:grid-cols-3 sm:p-6">
             <div className="sm:col-span-2">
               <p className="text-sm leading-relaxed text-slate-700">{detail.description}</p>
+              {detail.historyNote && (
+                <div className="mt-3 flex items-start gap-2 rounded-xl bg-slate-50 p-3 text-xs leading-relaxed text-slate-700 ring-1 ring-slate-200/70">
+                  <BookOpen className="mt-0.5 h-4 w-4 shrink-0 text-slate-500" />
+                  <div>
+                    <span className="font-bold text-slate-900">Aperçu historique & actuel : </span>
+                    {detail.historyNote}
+                  </div>
+                </div>
+              )}
               <div className="mt-3 flex items-start gap-2 rounded-xl bg-amber-50 p-3 text-xs text-amber-900">
                 <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
                 <div>
@@ -194,7 +207,7 @@ export default function CityDetailPage() {
 
           {!weatherLoading && forecast.length > 0 && (
             <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1">
-              {forecast.slice(0, 7).map((d) => {
+              {forecast.map((d) => {
                 const info = weatherCodeToFr(d.weatherCode);
                 const isVisit = city.visitDates.includes(d.date);
                 return (
@@ -346,56 +359,96 @@ export default function CityDetailPage() {
         </section>
       )}
 
-      {/* Local dishes */}
+      {/* Local dishes separated: Savory vs Desserts */}
       {cityDishes.length > 0 && (
-        <section className="mt-8">
-          <div className="mb-3 flex items-center justify-between">
-            <h2 className="flex items-center gap-2 font-display text-xl font-bold text-slate-900">
-              <UtensilsCrossed className="h-5 w-5 text-rose-500" />
-              Plats locaux à goûter
-            </h2>
-            <Link to="/gastronomie" className="text-xs font-semibold text-amber-700 hover:underline">
-              Tous les plats →
-            </Link>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {cityDishes.map((dish) => (
-              <div
-                key={dish.id}
-                className="flex overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs"
-              >
-                <WikiPhoto
-                  wikiTitle={dish.wikiTitle}
-                  alt={dish.name}
-                  className="h-auto w-28 shrink-0 sm:w-36"
-                />
-                <div className="p-3.5">
-                  <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-bold uppercase text-amber-700">
-                    <span>
-                      {dish.type} · {dish.priceRange}
-                    </span>
-                    {dish.containsPork ? (
-                      <span className="rounded-full bg-rose-50 px-1.5 py-0.5 text-[9px] text-rose-700">
-                        Porc classique
-                      </span>
-                    ) : (
-                      <span className="rounded-full bg-emerald-50 px-1.5 py-0.5 text-[9px] text-emerald-700">
-                        Sans porc
-                      </span>
-                    )}
-                  </div>
-                  <h3 className="mt-0.5 text-sm font-bold text-slate-900">{dish.localName}</h3>
-                  <div className="text-xs font-medium text-slate-500">{dish.name}</div>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-600">{dish.description}</p>
-                  {dish.porkFreeOption && (
-                    <p className="mt-1.5 rounded-lg bg-emerald-50 px-2 py-1 text-[11px] text-emerald-900">
-                      <strong>Sans porc :</strong> {dish.porkFreeOption}
-                    </p>
-                  )}
-                </div>
+        <section className="mt-8 space-y-6">
+          {savoryDishes.length > 0 && (
+            <div>
+              <div className="mb-3 flex items-center justify-between">
+                <h2 className="flex items-center gap-2 font-display text-xl font-bold text-slate-900">
+                  <UtensilsCrossed className="h-5 w-5 text-amber-600" />
+                  Plats salés & spécialités ({savoryDishes.length})
+                </h2>
+                <Link to="/gastronomie" className="text-xs font-semibold text-amber-700 hover:underline">
+                  Tous les plats →
+                </Link>
               </div>
-            ))}
-          </div>
+              <div className="grid gap-4 sm:grid-cols-2">
+                {savoryDishes.map((dish) => (
+                  <div
+                    key={dish.id}
+                    className="flex overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs"
+                  >
+                    <WikiPhoto
+                      wikiTitle={dish.wikiTitle}
+                      alt={dish.name}
+                      className="h-auto w-28 shrink-0 sm:w-36"
+                    />
+                    <div className="p-3.5">
+                      <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-bold uppercase text-amber-700">
+                        <span>
+                          {dish.type} · {dish.priceRange}
+                        </span>
+                        {dish.containsPork ? (
+                          <span className="rounded-full bg-rose-50 px-1.5 py-0.5 text-[9px] text-rose-700">
+                            Porc classique
+                          </span>
+                        ) : (
+                          <span className="rounded-full bg-emerald-50 px-1.5 py-0.5 text-[9px] text-emerald-700">
+                            Sans porc
+                          </span>
+                        )}
+                      </div>
+                      <h3 className="mt-0.5 text-sm font-bold text-slate-900">{dish.localName}</h3>
+                      <div className="text-xs font-medium text-slate-500">{dish.name}</div>
+                      <p className="mt-1 text-xs leading-relaxed text-slate-600">{dish.description}</p>
+                      {dish.porkFreeOption && (
+                        <p className="mt-1.5 rounded-lg bg-emerald-50 px-2 py-1 text-[11px] text-emerald-900">
+                          <strong>Sans porc :</strong> {dish.porkFreeOption}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {dessertDishes.length > 0 && (
+            <div>
+              <h2 className="mb-3 flex items-center gap-2 font-display text-xl font-bold text-slate-900">
+                <CakeSlice className="h-5 w-5 text-rose-500" />
+                Desserts & douceurs ({dessertDishes.length})
+              </h2>
+              <div className="grid gap-4 sm:grid-cols-2">
+                {dessertDishes.map((dish) => (
+                  <div
+                    key={dish.id}
+                    className="flex overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs"
+                  >
+                    <WikiPhoto
+                      wikiTitle={dish.wikiTitle}
+                      alt={dish.name}
+                      className="h-auto w-28 shrink-0 sm:w-36"
+                    />
+                    <div className="p-3.5">
+                      <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-bold uppercase text-rose-700">
+                        <span>
+                          {dish.type} · {dish.priceRange}
+                        </span>
+                        <span className="rounded-full bg-emerald-50 px-1.5 py-0.5 text-[9px] text-emerald-700">
+                          Sans porc
+                        </span>
+                      </div>
+                      <h3 className="mt-0.5 text-sm font-bold text-slate-900">{dish.localName}</h3>
+                      <div className="text-xs font-medium text-slate-500">{dish.name}</div>
+                      <p className="mt-1 text-xs leading-relaxed text-slate-600">{dish.description}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </section>
       )}
 

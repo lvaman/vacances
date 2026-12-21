@@ -41,7 +41,7 @@ export const DISHES: Dish[] = [
     cities: ['strasbourg', 'mulhouse'],
     type: 'Plat',
     description: 'Version très traditionnelle des brasseries strasbourgeoises : chou fondant servi avec saumon, cabillaud et sauce beurre blanc.',
-    wikiTitle: 'Choucroute de la mer',
+    wikiTitle: 'Choucroute',
     priceRange: '18–26 €',
     containsPork: false,
   },

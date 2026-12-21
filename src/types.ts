@@ -40,7 +40,7 @@ export interface RouteLeg {
 
 export interface Attraction {
   name: string;
-  category: 'Monument' | 'Noël' | 'Culture' | 'Balade' | 'Détente' | 'Quartier';
+  category: 'Monument' | 'Noël' | 'Culture' | 'Balade' | 'Détente' | 'Quartier' | 'Café / Resto';
   duration: string;
   tip: string;
   wikiTitle: string;
@@ -50,6 +50,7 @@ export interface Attraction {
 export interface CityDetail {
   slug: string;
   description: string;
+  historyNote?: string;
   christmasNote: string;
   transportTip: string;
   vignetteNote?: string;

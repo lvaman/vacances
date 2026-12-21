@@ -21,14 +21,14 @@ export async function fetchCityWeather(
   lat: number,
   lng: number
 ): Promise<WeatherDay[]> {
-  const cacheKey = `weather-v1:${cityId}`;
+  const cacheKey = `weather-v2:${cityId}`;
   const cached = getCached<WeatherDay[]>(cacheKey);
   if (cached) return cached;
 
   try {
     const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(3)}&longitude=${lng.toFixed(
       3
-    )}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&timezone=Europe%2FParis&forecast_days=10`;
+    )}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&timezone=Europe%2FParis&forecast_days=14`;
     const res = await fetch(url);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
