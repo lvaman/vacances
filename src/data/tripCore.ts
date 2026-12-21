@@ -6,6 +6,8 @@ export const TRIP_TITLE = 'Road trip Europe';
 export const TRIP_SUBTITLE = '21 déc. 2026 → 3 janv. 2027';
 
 // Aucune adresse personnelle : tous les points utilisent le centre-ville ou un repère public.
+// Boucle complète : Paris → CDG → Strasbourg → (Kehl) → Prague → Vienne → Bratislava (stop)
+// → Budapest → Zagreb → Ljubljana (stop) → Venise → Milan → Côme → Zurich (stop) → Mulhouse → Paris
 export const CITIES: CitySummary[] = [
   {
     id: 'paris',
@@ -18,7 +20,7 @@ export const CITIES: CitySummary[] = [
     role: 'depart',
     datesLabel: '21 déc. & 3 janv.',
     visitDates: ['2026-12-21', '2027-01-03'],
-    tagline: 'Départ depuis Notre-Dame (Île de la Cité)',
+    tagline: 'Départ symbolique depuis Notre-Dame (Île de la Cité)',
     color: '#2563eb',
     wikiTitle: 'Cathédrale Notre-Dame de Paris',
     defaultTempC: { min: 3, max: 8, desc: 'Couvert, frais' },
@@ -46,7 +48,7 @@ export const CITIES: CitySummary[] = [
     country: 'France',
     countryCode: 'FR',
     flag: '🇫🇷',
-    coords: [48.5839, 7.7455], // Grande Île / Cathédrale
+    coords: [48.5839, 7.7455], // Grande Île
     role: 'etape',
     datesLabel: '21 déc.',
     visitDates: ['2026-12-21'],
@@ -62,7 +64,7 @@ export const CITIES: CitySummary[] = [
     country: 'Allemagne',
     countryCode: 'DE',
     flag: '🇩🇪',
-    coords: [48.5729, 7.811], // Exact point from user's Clever-Tanken link
+    coords: [48.5729, 7.811],
     role: 'passage',
     datesLabel: '21–22 déc.',
     visitDates: ['2026-12-21', '2026-12-22'],
@@ -78,7 +80,7 @@ export const CITIES: CitySummary[] = [
     country: 'République tchèque',
     countryCode: 'CZ',
     flag: '🇨🇿',
-    coords: [50.0875, 14.4213], // Vieille Ville
+    coords: [50.0875, 14.4213],
     role: 'etape',
     datesLabel: '22 → 25 déc.',
     visitDates: ['2026-12-22', '2026-12-23', '2026-12-24', '2026-12-25'],
@@ -94,7 +96,7 @@ export const CITIES: CitySummary[] = [
     country: 'Autriche',
     countryCode: 'AT',
     flag: '🇦🇹',
-    coords: [48.2082, 16.3738], // Stephansplatz
+    coords: [48.2082, 16.3738],
     role: 'etape',
     datesLabel: '25 → 28 déc.',
     visitDates: ['2026-12-25', '2026-12-26', '2026-12-27', '2026-12-28'],
@@ -104,13 +106,29 @@ export const CITIES: CitySummary[] = [
     defaultTempC: { min: -1, max: 4, desc: 'Froid sec et lumineux' },
   },
   {
+    id: 'bratislava',
+    slug: 'bratislava',
+    name: 'Bratislava (Stop)',
+    country: 'Slovaquie',
+    countryCode: 'SK',
+    flag: '🇸🇰',
+    coords: [48.1486, 17.1077], // Staré Mesto
+    role: 'etape',
+    datesLabel: '28 déc. (stop)',
+    visitDates: ['2026-12-28'],
+    tagline: 'Détour charmant sur le Danube entre Vienne et Budapest',
+    color: '#0ea5e9',
+    wikiTitle: 'Bratislava',
+    defaultTempC: { min: -2, max: 3, desc: 'Frais, bords du Danube' },
+  },
+  {
     id: 'budapest',
     slug: 'budapest',
     name: 'Budapest',
     country: 'Hongrie',
     countryCode: 'HU',
     flag: '🇭🇺',
-    coords: [47.4979, 19.0402], // Centre Pest/Buda
+    coords: [47.4979, 19.0402],
     role: 'etape',
     datesLabel: '28 → 30 déc.',
     visitDates: ['2026-12-28', '2026-12-29', '2026-12-30'],
@@ -126,7 +144,7 @@ export const CITIES: CitySummary[] = [
     country: 'Croatie',
     countryCode: 'HR',
     flag: '🇭🇷',
-    coords: [45.815, 15.9819], // Trg bana Jelačića
+    coords: [45.815, 15.9819],
     role: 'etape',
     datesLabel: '30 → 31 déc.',
     visitDates: ['2026-12-30', '2026-12-31'],
@@ -138,15 +156,15 @@ export const CITIES: CitySummary[] = [
   {
     id: 'ljubljana',
     slug: 'ljubljana',
-    name: 'Ljubljana',
+    name: 'Ljubljana (Stop)',
     country: 'Slovénie',
     countryCode: 'SI',
     flag: '🇸🇮',
-    coords: [46.0569, 14.5058], // Prešernov trg
+    coords: [46.0569, 14.5058],
     role: 'etape',
-    datesLabel: '31 déc. → 1 janv.',
-    visitDates: ['2026-12-31', '2027-01-01'],
-    tagline: 'Saint-Sylvestre & SP95 le moins cher (1,41 €)',
+    datesLabel: '31 déc. (stop)',
+    visitDates: ['2026-12-31'],
+    tagline: 'Pont du Dragon & SP95 le moins cher (1,41 €)',
     color: '#16a34a',
     wikiTitle: 'Ljubljana',
     defaultTempC: { min: -2, max: 4, desc: 'Brume féerique sur la Ljubljanica' },
@@ -158,11 +176,11 @@ export const CITIES: CitySummary[] = [
     country: 'Italie',
     countryCode: 'IT',
     flag: '🇮🇹',
-    coords: [45.4408, 12.3155], // San Marco / centre
+    coords: [45.4408, 12.3155],
     role: 'etape',
-    datesLabel: '1 → 2 janv.',
-    visitDates: ['2027-01-01', '2027-01-02'],
-    tagline: 'Nouvel An sur la lagune (sans faire le plein !)',
+    datesLabel: '31 déc. → 1 janv.',
+    visitDates: ['2026-12-31', '2027-01-01'],
+    tagline: 'Saint-Sylvestre sur la lagune (sans faire le plein !)',
     color: '#d97706',
     wikiTitle: 'Venise',
     defaultTempC: { min: 1, max: 7, desc: 'Humide et poétique' },
@@ -174,14 +192,62 @@ export const CITIES: CitySummary[] = [
     country: 'Italie',
     countryCode: 'IT',
     flag: '🇮🇹',
-    coords: [45.4642, 9.19], // Duomo
+    coords: [45.4642, 9.19],
     role: 'etape',
-    datesLabel: '2 → 3 janv.',
-    visitDates: ['2027-01-02', '2027-01-03'],
-    tagline: 'Duomo, Galleria & dernière soirée italienne',
+    datesLabel: '1 → 2 janv.',
+    visitDates: ['2027-01-01', '2027-01-02'],
+    tagline: 'Duomo, Galleria Vittorio Emanuele II & Navigli',
     color: '#ea580c',
     wikiTitle: 'Milan',
     defaultTempC: { min: 0, max: 6, desc: 'Frais, éclaircies' },
+  },
+  {
+    id: 'come',
+    slug: 'come',
+    name: 'Côme (Lac de Côme)',
+    country: 'Italie',
+    countryCode: 'IT',
+    flag: '🇮🇹',
+    coords: [45.8081, 9.0852], // Centre / Piazza Cavour
+    role: 'etape',
+    datesLabel: '2 janv.',
+    visitDates: ['2027-01-02'],
+    tagline: 'Avant-dernier jour au bord du lac avant les Alpes suisses',
+    color: '#0891b2',
+    wikiTitle: 'Côme',
+    defaultTempC: { min: 0, max: 6, desc: 'Frais et paisible sur le lac' },
+  },
+  {
+    id: 'zurich',
+    slug: 'zurich',
+    name: 'Zurich (Stop)',
+    country: 'Suisse',
+    countryCode: 'CH',
+    flag: '🇨🇭',
+    coords: [47.3769, 8.5417],
+    role: 'etape',
+    datesLabel: '3 janv. (stop)',
+    visitDates: ['2027-01-03'],
+    tagline: 'Stop chocolat & bord de lac via le Gothard',
+    color: '#e11d48',
+    wikiTitle: 'Zurich',
+    defaultTempC: { min: -2, max: 3, desc: 'Froid alpin, risque de neige' },
+  },
+  {
+    id: 'mulhouse',
+    slug: 'mulhouse',
+    name: 'Mulhouse',
+    country: 'France',
+    countryCode: 'FR',
+    flag: '🇫🇷',
+    coords: [47.7508, 7.3359], // Place de la Réunion
+    role: 'etape',
+    datesLabel: '3 janv. (stop)',
+    visitDates: ['2027-01-03'],
+    tagline: 'Pause alsacienne de retour avant la dernière ligne droite',
+    color: '#4f46e5',
+    wikiTitle: 'Mulhouse',
+    defaultTempC: { min: 0, max: 5, desc: 'Frais en Alsace' },
   },
 ];
 
@@ -206,6 +272,7 @@ export const ROUTE_LEGS: RouteLeg[] = [
     durationTollsMin: 35,
     durationNoTollsMin: 50,
     tollsNote: 'A1 / A104 gratuit',
+    tollCostEur: '0 €',
     borderCrossings: [],
     fuelTip: 'Partez avec juste de quoi rejoindre la frontière est (SP95 ~1,95 € en France).',
     waypoints: [
@@ -228,14 +295,15 @@ export const ROUTE_LEGS: RouteLeg[] = [
     distanceKm: 470,
     durationTollsMin: 280,
     durationNoTollsMin: 405,
-    tollsNote: 'A4 (~39 € de péages)',
+    tollsNote: 'A4 (SANEF) — péages classiques',
+    tollCostEur: '~39 €',
     borderCrossings: [],
-    fuelTip: 'Si besoin d’un appoint vers 500 km, passez le pont vers Kehl (DE) !',
+    fuelTip: 'Pour l’appoint vers 500 km, passez le pont vers Kehl (DE) !',
     waypoints: [
       [49.0097, 2.5479],
       [48.95, 3.2],
-      [48.96, 4.35], // Châlons
-      [49.11, 6.18], // Metz
+      [48.96, 4.35],
+      [49.11, 6.18],
       [48.78, 6.95],
       [48.5839, 7.7455],
     ],
@@ -253,7 +321,8 @@ export const ROUTE_LEGS: RouteLeg[] = [
     distanceKm: 8,
     durationTollsMin: 15,
     durationNoTollsMin: 15,
-    tollsNote: 'Sans péage (Pont de l’Europe)',
+    tollsNote: 'Pont de l’Europe (gratuit)',
+    tollCostEur: '0 €',
     borderCrossings: ['🇫🇷 FR → 🇩🇪 DE'],
     fuelTip: 'Complément 500 km à Kehl : consultez Clever-Tanken avant de partir.',
     waypoints: [
@@ -274,16 +343,17 @@ export const ROUTE_LEGS: RouteLeg[] = [
     distanceKm: 615,
     durationTollsMin: 365,
     durationNoTollsMin: 470,
-    tollsNote: 'Autobahn DE gratuite + vignette CZ obligatoire',
+    tollsNote: 'Autobahn DE gratuite + e-vignette CZ 10 j (edalnice.cz)',
+    tollCostEur: '~11 € (vignette CZ 270 CZK)',
     borderCrossings: ['🇩🇪 DE → 🇨🇿 CZ'],
-    fuelTip: 'Évitez l’autoroute allemande ; faites le plein COMPLET en Tchéquie (1,54 €/L) !',
+    fuelTip: 'Évitez l’autoroute allemande ; plein COMPLET en Tchéquie (1,54 €/L) !',
     waypoints: [
       [48.5729, 7.811],
-      [49.01, 8.4], // Karlsruhe
-      [49.14, 9.22], // Heilbronn
-      [49.45, 11.08], // Nuremberg
-      [49.65, 12.6], // Rozvadov border
-      [49.74, 13.38], // Plzeň
+      [49.01, 8.4],
+      [49.14, 9.22],
+      [49.45, 11.08],
+      [49.65, 12.6],
+      [49.74, 13.38],
       [50.0875, 14.4213],
     ],
     color: '#dc2626',
@@ -299,14 +369,15 @@ export const ROUTE_LEGS: RouteLeg[] = [
     distanceKm: 335,
     durationTollsMin: 225,
     durationNoTollsMin: 280,
-    tollsNote: 'Vignette CZ + vignette AT (e-vignette 10 jours)',
+    tollsNote: 'Vignette CZ déjà active + e-vignette AT 10 j (ASFiNAG)',
+    tollCostEur: '~12,40 € (vignette AT)',
     borderCrossings: ['🇨🇿 CZ → 🇦🇹 AT'],
     fuelTip: 'Appoint correct en Autriche hors autoroute (1,64 €/L).',
     waypoints: [
       [50.0875, 14.4213],
-      [49.4, 15.59], // Jihlava
-      [49.19, 16.61], // Brno
-      [48.8, 16.62], // Mikulov
+      [49.4, 15.59],
+      [49.19, 16.61],
+      [48.8, 16.62],
       [48.2082, 16.3738],
     ],
     color: '#e11d48',
@@ -318,24 +389,47 @@ export const ROUTE_LEGS: RouteLeg[] = [
     date: '2026-12-28',
     dateLabel: 'Lun 28 déc.',
     fromId: 'vienne',
-    toId: 'budapest',
-    title: 'Vienne → Budapest',
-    distanceKm: 245,
-    durationTollsMin: 160,
-    durationNoTollsMin: 215,
-    tollsNote: 'Vignette AT + e-matrica HU obligatoire',
-    borderCrossings: ['🇦🇹 AT → 🇭🇺 HU'],
-    fuelTip: 'Bon plan : profitez des stations hors autoroute en Hongrie (1,57 €/L).',
+    toId: 'bratislava',
+    title: 'Vienne → Bratislava (stop)',
+    distanceKm: 80,
+    durationTollsMin: 60,
+    durationNoTollsMin: 75,
+    tollsNote: 'e-vignette Slovaquie 10 j (eznamka.sk) si autoroute D2/D1',
+    tollCostEur: '~10,80 € (vignette SK) · ou 0 € route B9',
+    borderCrossings: ['🇦🇹 AT → 🇸🇰 SK'],
+    fuelTip: 'Prix corrects en Slovaquie (~1,62 €/L) hors autoroute.',
     waypoints: [
       [48.2082, 16.3738],
-      [47.92, 17.07], // Hegyeshalom
-      [47.69, 17.64], // Győr
+      [48.14, 16.75],
+      [48.1486, 17.1077],
+    ],
+    color: '#0ea5e9',
+  },
+  {
+    id: 'leg-7',
+    dayNumber: 8,
+    date: '2026-12-28',
+    dateLabel: 'Lun 28 déc.',
+    fromId: 'bratislava',
+    toId: 'budapest',
+    title: 'Bratislava → Budapest',
+    distanceKm: 200,
+    durationTollsMin: 135,
+    durationNoTollsMin: 180,
+    tollsNote: 'e-matrica Hongrie 10 j obligatoire (nemzetiutdij.hu)',
+    tollCostEur: '~16 € (6 400 HUF)',
+    borderCrossings: ['🇸🇰 SK → 🇭🇺 HU'],
+    fuelTip: 'Bon plan : profitez des stations hors autoroute en Hongrie (1,57 €/L).',
+    waypoints: [
+      [48.1486, 17.1077],
+      [47.95, 17.25],
+      [47.69, 17.64],
       [47.4979, 19.0402],
     ],
     color: '#059669',
   },
   {
-    id: 'leg-7',
+    id: 'leg-8',
     dayNumber: 10,
     date: '2026-12-30',
     dateLabel: 'Mer 30 déc.',
@@ -345,109 +439,181 @@ export const ROUTE_LEGS: RouteLeg[] = [
     distanceKm: 345,
     durationTollsMin: 210,
     durationNoTollsMin: 295,
-    tollsNote: 'e-matrica HU + péages autoroute HR (~7 €)',
+    tollsNote: 'e-matrica HU active + péage autoroute HR (Goričan → Zagreb)',
+    tollCostEur: '~6–7 € (péage HR)',
     borderCrossings: ['🇭🇺 HU → 🇭🇷 HR'],
     fuelTip: 'Complétez le plein en Hongrie (1,57 €/L) avant de passer en Croatie (1,60 €/L).',
     waypoints: [
       [47.4979, 19.0402],
-      [46.9, 18.06], // Siófok / Balaton
-      [46.46, 16.99], // Nagykanizsa
-      [46.3, 16.34], // Varaždin
+      [46.9, 18.06],
+      [46.46, 16.99],
+      [46.3, 16.34],
       [45.815, 15.9819],
     ],
     color: '#0284c7',
   },
   {
-    id: 'leg-8',
+    id: 'leg-9',
     dayNumber: 11,
     date: '2026-12-31',
     dateLabel: 'Jeu 31 déc.',
     fromId: 'zagreb',
     toId: 'ljubljana',
-    title: 'Zagreb → Ljubljana',
+    title: 'Zagreb → Ljubljana (stop)',
     distanceKm: 140,
     durationTollsMin: 100,
     durationNoTollsMin: 135,
-    tollsNote: 'e-vinjeta SI obligatoire (7 jours)',
+    tollsNote: 'e-vinjeta Slovénie 7 j obligatoire (evinjeta.dars.si)',
+    tollCostEur: '16 € (vignette SI 7 j)',
     borderCrossings: ['🇭🇷 HR → 🇸🇮 SI'],
     fuelTip: 'MEILLEUR PLAN DU VOYAGE : plein complet en Slovénie (1,41 €/L) !',
     waypoints: [
       [45.815, 15.9819],
-      [45.85, 15.68], // Bregana
-      [45.88, 15.17], // Novo Mesto
+      [45.85, 15.68],
+      [45.88, 15.17],
       [46.0569, 14.5058],
     ],
     color: '#16a34a',
     isSpecialDay: 'Saint-Sylvestre',
   },
   {
-    id: 'leg-9',
-    dayNumber: 12,
-    date: '2027-01-01',
-    dateLabel: 'Ven 1 janv.',
+    id: 'leg-10',
+    dayNumber: 11,
+    date: '2026-12-31',
+    dateLabel: 'Jeu 31 déc.',
     fromId: 'ljubljana',
     toId: 'venise',
     title: 'Ljubljana → Venise',
     distanceKm: 245,
     durationTollsMin: 165,
     durationNoTollsMin: 225,
-    tollsNote: 'e-vinjeta SI + péage autoroute IT (~15 €)',
+    tollsNote: 'Vignette SI active + péage autoroute A4 IT (Trieste → Mestre)',
+    tollCostEur: '~15 € (péage IT)',
     borderCrossings: ['🇸🇮 SI → 🇮🇹 IT'],
     fuelTip: 'Tenez avec le plein slovène ! L’Italie est à ~1,88 €/L.',
     waypoints: [
       [46.0569, 14.5058],
-      [45.78, 14.21], // Postojna
-      [45.65, 13.78], // Trieste
-      [45.77, 13.0], // Portogruaro
+      [45.78, 14.21],
+      [45.65, 13.78],
+      [45.77, 13.0],
       [45.4408, 12.3155],
     ],
     color: '#d97706',
-    isSpecialDay: "Jour de l'An",
+    isSpecialDay: 'Saint-Sylvestre',
   },
   {
-    id: 'leg-10',
-    dayNumber: 13,
-    date: '2027-01-02',
-    dateLabel: 'Sam 2 janv.',
+    id: 'leg-11',
+    dayNumber: 12,
+    date: '2027-01-01',
+    dateLabel: 'Ven 1 janv.',
     fromId: 'venise',
     toId: 'milan',
     title: 'Venise → Milan',
     distanceKm: 270,
     durationTollsMin: 175,
     durationNoTollsMin: 265,
-    tollsNote: 'A4 Serenissima (~23 € de péages)',
+    tollsNote: 'Autoroute A4 Serenissima (Mestre → Milan)',
+    tollCostEur: '~23 € (péage IT)',
     borderCrossings: [],
     fuelTip: 'Évitez l’autoroute si vous devez remettre quelques litres.',
     waypoints: [
       [45.4408, 12.3155],
-      [45.41, 11.88], // Padoue
-      [45.44, 10.99], // Vérone
-      [45.54, 10.21], // Brescia
+      [45.41, 11.88],
+      [45.44, 10.99],
+      [45.54, 10.21],
       [45.4642, 9.19],
     ],
     color: '#ea580c',
+    isSpecialDay: "Jour de l'An",
   },
   {
-    id: 'leg-11',
+    id: 'leg-12',
+    dayNumber: 13,
+    date: '2027-01-02',
+    dateLabel: 'Sam 2 janv.',
+    fromId: 'milan',
+    toId: 'come',
+    title: 'Milan → Côme (Lac de Côme)',
+    distanceKm: 52,
+    durationTollsMin: 50,
+    durationNoTollsMin: 65,
+    tollsNote: 'Autoroute A9 dei Laghi',
+    tollCostEur: '~4,50 €',
+    borderCrossings: [],
+    fuelTip: 'Dernière soirée italienne avant de traverser la Suisse.',
+    waypoints: [
+      [45.4642, 9.19],
+      [45.63, 9.12],
+      [45.8081, 9.0852],
+    ],
+    color: '#0891b2',
+  },
+  {
+    id: 'leg-13',
     dayNumber: 14,
     date: '2027-01-03',
     dateLabel: 'Dim 3 janv.',
-    fromId: 'milan',
-    toId: 'paris',
-    title: 'Milan → Paris centre',
-    distanceKm: 850,
-    durationTollsMin: 525,
-    durationNoTollsMin: 710,
-    tollsNote: 'Tunnel Mont-Blanc / Fréjus + autoroutes FR (~95 € total)',
-    borderCrossings: ['🇮🇹 IT → 🇫🇷 FR'],
-    fuelTip: 'Appoint minimal avant la France si réserve critique.',
+    fromId: 'come',
+    toId: 'zurich',
+    title: 'Côme → Zurich (stop)',
+    distanceKm: 205,
+    durationTollsMin: 165,
+    durationNoTollsMin: 240,
+    tollsNote: 'Vignette suisse ANNUELLE obligatoire (40 CHF) · tunnel Gothard gratuit',
+    tollCostEur: '~42 € (40 CHF vignette CH)',
+    borderCrossings: ['🇮🇹 IT → 🇨🇭 CH'],
+    fuelTip: 'Essence chère en Suisse (~1,92 €/L), surtout sur autoroute.',
     waypoints: [
-      [45.4642, 9.19],
-      [45.74, 7.32], // Aoste
-      [45.83, 6.87], // Chamonix
-      [46.2, 6.14], // Genève / A40
-      [46.78, 4.85], // Chalon-sur-Saône
-      [47.8, 3.57], // Auxerre
+      [45.8081, 9.0852],
+      [46.0, 8.95], // Lugano
+      [46.55, 8.56], // Gothard tunnel
+      [47.05, 8.31], // Lucerne
+      [47.3769, 8.5417],
+    ],
+    color: '#e11d48',
+  },
+  {
+    id: 'leg-14',
+    dayNumber: 14,
+    date: '2027-01-03',
+    dateLabel: 'Dim 3 janv.',
+    fromId: 'zurich',
+    toId: 'mulhouse',
+    title: 'Zurich → Mulhouse (stop)',
+    distanceKm: 120,
+    durationTollsMin: 90,
+    durationNoTollsMin: 115,
+    tollsNote: 'Vignette CH active + A35 gratuite en Alsace',
+    tollCostEur: '0 € (en plus de la vignette CH)',
+    borderCrossings: ['🇨🇭 CH → 🇫🇷 FR'],
+    fuelTip: 'Retour en France : hypermarché uniquement si besoin d’un appoint.',
+    waypoints: [
+      [47.3769, 8.5417],
+      [47.56, 7.59], // Bâle
+      [47.7508, 7.3359],
+    ],
+    color: '#4f46e5',
+  },
+  {
+    id: 'leg-15',
+    dayNumber: 14,
+    date: '2027-01-03',
+    dateLabel: 'Dim 3 janv.',
+    fromId: 'mulhouse',
+    toId: 'paris',
+    title: 'Mulhouse → Paris centre',
+    distanceKm: 495,
+    durationTollsMin: 300,
+    durationNoTollsMin: 430,
+    tollsNote: 'A36 / A5 (péages classiques France)',
+    tollCostEur: '~38 €',
+    borderCrossings: [],
+    fuelTip: 'Dernière ligne droite vers Notre-Dame de Paris !',
+    waypoints: [
+      [47.7508, 7.3359],
+      [47.64, 6.86], // Belfort
+      [47.87, 5.33], // Langres
+      [48.3, 4.07], // Troyes
       [48.853, 2.3499],
     ],
     color: '#6366f1',
@@ -456,7 +622,8 @@ export const ROUTE_LEGS: RouteLeg[] = [
 ];
 
 export const TOTAL_DISTANCE_KM = ROUTE_LEGS.reduce((sum, l) => sum + l.distanceKm, 0);
-export const TOTAL_COUNTRIES = 8;
+export const TOTAL_COUNTRIES = 10;
+export const ESTIMATED_TOLLS_TOTAL = '~218 € (dont 42 € vignette CH & 39+38 € A4/A5 FR)';
 
 export function formatDuration(minutes: number): string {
   const h = Math.floor(minutes / 60);
@@ -466,13 +633,11 @@ export function formatDuration(minutes: number): string {
 }
 
 export function getTodayPlan(now: Date = new Date()) {
-  // Format local date as YYYY-MM-DD
   const y = now.getFullYear();
   const m = String(now.getMonth() + 1).padStart(2, '0');
   const d = String(now.getDate()).padStart(2, '0');
   const iso = `${y}-${m}-${d}`;
 
-  // Check if today falls inside the trip window
   if (iso >= TRIP_START_DATE && iso <= TRIP_END_DATE) {
     const start = new Date(`${TRIP_START_DATE}T12:00:00`);
     const cur = new Date(`${iso}T12:00:00`);
@@ -518,8 +683,6 @@ export function getTodayPlan(now: Date = new Date()) {
 
 /**
  * Selects the most relevant route leg based on both current date and hour of day.
- * Example: on Dec 21 after 11:00 (e.g. 15h), jumps directly to CDG → Strasbourg (leg-2)
- * instead of staying stuck on Paris → CDG (leg-1).
  */
 export function getCurrentLegId(now: Date = new Date()): string | 'all' {
   const y = now.getFullYear();
@@ -528,22 +691,21 @@ export function getCurrentLegId(now: Date = new Date()): string | 'all' {
   const iso = `${y}-${m}-${d}`;
   const hour = now.getHours();
 
-  if (iso < TRIP_START_DATE || iso > TRIP_END_DATE) {
-    return 'all';
-  }
+  if (iso < TRIP_START_DATE || iso > TRIP_END_DATE) return 'all';
 
-  // Multi-leg days split by departure hour
-  if (iso === '2026-12-21') {
-    return hour < 11 ? 'leg-1' : 'leg-2';
-  }
-  if (iso === '2026-12-22') {
-    return hour < 10 ? 'leg-3' : 'leg-4';
+  if (iso === '2026-12-21') return hour < 11 ? 'leg-1' : 'leg-2';
+  if (iso === '2026-12-22') return hour < 10 ? 'leg-3' : 'leg-4';
+  if (iso === '2026-12-28') return hour < 13 ? 'leg-6' : 'leg-7';
+  if (iso === '2026-12-31') return hour < 14 ? 'leg-9' : 'leg-10';
+  if (iso === '2027-01-03') {
+    if (hour < 12) return 'leg-13';
+    if (hour < 15) return 'leg-14';
+    return 'leg-15';
   }
 
   const exactLeg = ROUTE_LEGS.find((l) => l.date === iso);
   if (exactLeg) return exactLeg.id;
 
-  // On stationary visit days, highlight the next upcoming departure leg
   const nextLeg = ROUTE_LEGS.find((l) => l.date > iso);
   return nextLeg ? nextLeg.id : 'all';
 }

@@ -51,10 +51,12 @@ const COUNTRY_ISO_TO_CODE: Record<string, string> = {
   DEU: 'DE',
   CZE: 'CZ',
   AUT: 'AT',
+  SVK: 'SK',
   HUN: 'HU',
   HRV: 'HR',
   SVN: 'SI',
   ITA: 'IT',
+  CHE: 'CH',
 };
 
 const FUEL_BY_CODE = Object.fromEntries(FUEL_DATA.map((f) => [f.countryCode, f]));
@@ -442,7 +444,7 @@ export default function MapView() {
                 ? `${selectedLeg.title} (${selectedLeg.dateLabel})`
                 : today.legsToday[0]
                 ? `${today.legsToday[0].title} (${today.legsToday[0].dateLabel})`
-                : `${TOTAL_DISTANCE_KM.toLocaleString('fr-FR')} km · 8 pays`}
+                : `${TOTAL_DISTANCE_KM.toLocaleString('fr-FR')} km · 10 pays`}
             </div>
           </div>
         </div>
@@ -611,6 +613,11 @@ export default function MapView() {
                     <span className="hidden text-[11px] text-slate-500 sm:inline">
                       {selectedLeg.tollsNote}
                     </span>
+                    {selectedLeg.tollCostEur && (
+                      <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold text-slate-700">
+                        Péage : {selectedLeg.tollCostEur}
+                      </span>
+                    )}
                   </div>
                   {selectedLeg.fuelTip && (
                     <div className="mt-1.5 flex items-center gap-1.5 rounded-lg bg-emerald-50/90 px-2 py-1 text-[11px] font-medium text-emerald-800">
@@ -653,7 +660,7 @@ export default function MapView() {
               <div className="flex items-center justify-between gap-3">
                 <div>
                   <h2 className="text-sm font-bold text-slate-900">
-                    Boucle complète · 8 pays d’Europe
+                    Boucle complète · 10 pays d’Europe
                   </h2>
                   <p className="mt-0.5 text-xs text-slate-600">
                     {TOTAL_DISTANCE_KM.toLocaleString('fr-FR')} km au total · ~

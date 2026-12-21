@@ -257,7 +257,7 @@ export default function CityDetailPage() {
                   RATING_STYLES[fuel.rating].badge
                 }`}
               >
-                {fuel.rank}e / 8
+                {fuel.rank}e / 10
               </span>
             </div>
             <div className="flex items-baseline gap-2">

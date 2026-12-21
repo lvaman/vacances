@@ -11,10 +11,12 @@ const FILTERS: { code: CountryCode | 'ALL'; label: string }[] = [
   { code: 'DE', label: '🇩🇪 Allemagne' },
   { code: 'CZ', label: '🇨🇿 Tchéquie' },
   { code: 'AT', label: '🇦🇹 Autriche' },
+  { code: 'SK', label: '🇸🇰 Slovaquie' },
   { code: 'HU', label: '🇭🇺 Hongrie' },
   { code: 'HR', label: '🇭🇷 Croatie' },
   { code: 'SI', label: '🇸🇮 Slovénie' },
   { code: 'IT', label: '🇮🇹 Italie' },
+  { code: 'CH', label: '🇨🇭 Suisse' },
 ];
 
 export default function GastronomyPage() {

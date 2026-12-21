@@ -1,4 +1,4 @@
-// Charge paresseusement les vignettes & résumés depuis l'API publique Wikipedia FR (sans clé).
+// Charge paresseusement les vignettes & résumés depuis Wikipedia FR, avec fallback EN automatique.
 import { getCached, setCached } from './cache';
 
 export interface WikiSummary {
@@ -8,28 +8,47 @@ export interface WikiSummary {
   url: string;
 }
 
-export async function fetchWikiSummary(wikiTitle: string): Promise<WikiSummary | null> {
-  const cacheKey = `wiki-v1:${wikiTitle}`;
-  const cached = getCached<WikiSummary | 'none'>(cacheKey);
-  if (cached) return cached === 'none' ? null : cached;
-
+async function queryWiki(lang: 'fr' | 'en', wikiTitle: string): Promise<WikiSummary | null> {
   try {
     const encoded = encodeURIComponent(wikiTitle.replace(/ /g, '_'));
-    const res = await fetch(`https://fr.wikipedia.org/api/rest_v1/page/summary/${encoded}`);
-    if (!res.ok) {
-      setCached(cacheKey, 'none', 60 * 24);
-      return null;
-    }
+    const res = await fetch(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encoded}`);
+    if (!res.ok) return null;
     const data = await res.json();
-    const summary: WikiSummary = {
+    return {
       title: data.title || wikiTitle,
       extract: data.extract || '',
       thumbnail: data.thumbnail?.source,
-      url: data.content_urls?.desktop?.page || `https://fr.wikipedia.org/wiki/${encoded}`,
+      url: data.content_urls?.desktop?.page || `https://${lang}.wikipedia.org/wiki/${encoded}`,
     };
-    setCached(cacheKey, summary, 60 * 24 * 3);
-    return summary;
   } catch {
     return null;
   }
+}
+
+export async function fetchWikiSummary(wikiTitle: string): Promise<WikiSummary | null> {
+  const cacheKey = `wiki-v2:${wikiTitle}`;
+  const cached = getCached<WikiSummary | 'none'>(cacheKey);
+  if (cached) return cached === 'none' ? null : cached;
+
+  const fr = await queryWiki('fr', wikiTitle);
+  if (fr?.thumbnail) {
+    setCached(cacheKey, fr, 60 * 24 * 3);
+    return fr;
+  }
+
+  // Fallback to EN Wikipedia (fixes dishes/places like Štrukli, Kapustnica, etc.)
+  const en = await queryWiki('en', wikiTitle);
+  if (en?.thumbnail) {
+    setCached(cacheKey, en, 60 * 24 * 3);
+    return en;
+  }
+
+  const best = fr || en;
+  if (best) {
+    setCached(cacheKey, best, 60 * 24 * 3);
+    return best;
+  }
+
+  setCached(cacheKey, 'none', 60 * 24);
+  return null;
 }

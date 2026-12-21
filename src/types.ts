@@ -1,4 +1,4 @@
-export type CountryCode = 'FR' | 'DE' | 'CZ' | 'AT' | 'HU' | 'HR' | 'SI' | 'IT';
+export type CountryCode = 'FR' | 'DE' | 'CZ' | 'AT' | 'SK' | 'HU' | 'HR' | 'SI' | 'IT' | 'CH';
 
 export interface CitySummary {
   id: string;
@@ -29,6 +29,7 @@ export interface RouteLeg {
   durationTollsMin: number;
   durationNoTollsMin: number;
   tollsNote: string;
+  tollCostEur?: string; // Coût estimé péage/vignette sur ce tronçon
   borderCrossings: string[];
   fuelTip?: string;
   waypoints: [number, number][]; // Curved highway path approximation [lat, lng]

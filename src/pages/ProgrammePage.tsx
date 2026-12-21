@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowLeft, Clock, Fuel, MapPin, Route, Sparkles } from 'lucide-react';
 import {
   CITY_BY_ID,
+  ESTIMATED_TOLLS_TOTAL,
   ROUTE_LEGS,
   TOTAL_DISTANCE_KM,
   formatDuration,
@@ -34,6 +35,9 @@ export default function ProgrammePage() {
           <p className="mt-1 text-sm text-slate-600">
             21 déc. 2026 → 3 janv. 2027 · {TOTAL_DISTANCE_KM.toLocaleString('fr-FR')} km ·{' '}
             {formatDuration(totalMin)} de route ({withTolls ? 'avec péages' : 'sans péages'})
+          </p>
+          <p className="mt-0.5 text-xs font-semibold text-indigo-700">
+            Budget autoroutes / vignettes estimé : {ESTIMATED_TOLLS_TOTAL}
           </p>
         </div>
 
@@ -125,7 +129,14 @@ export default function ProgrammePage() {
                     {from.flag} {from.name} <span className="text-slate-400">→</span> {to.flag}{' '}
                     {to.name}
                   </h2>
-                  <p className="mt-0.5 text-xs text-slate-500">{leg.tollsNote}</p>
+                  <p className="mt-0.5 text-xs text-slate-500">
+                    {leg.tollsNote}
+                    {leg.tollCostEur && (
+                      <span className="ml-2 inline-block rounded-md bg-indigo-50 px-1.5 py-0.5 text-[10px] font-bold text-indigo-800">
+                        {leg.tollCostEur}
+                      </span>
+                    )}
+                  </p>
                 </div>
 
                 <div className="flex items-center gap-2">

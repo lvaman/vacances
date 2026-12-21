@@ -116,7 +116,7 @@ export default function FuelPage() {
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <div className="text-[11px] font-semibold text-slate-400">
-                      Étape {f.order} · Classé {f.rank}e / 8
+                      Étape {f.order} · Classé {f.rank}e / 10
                     </div>
                     <h3 className="text-base font-bold text-slate-900">
                       {f.flag} {f.country}

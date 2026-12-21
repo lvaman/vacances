@@ -54,7 +54,7 @@ export default function LanguagesPage() {
             <p className="text-xs font-medium text-slate-500">{active.countries}</p>
           </div>
           <span className="rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
-            6 expressions clés
+            {active.phrases.length} expressions clés
           </span>
         </div>
 
