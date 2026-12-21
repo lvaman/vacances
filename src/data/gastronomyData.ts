@@ -13,6 +13,8 @@ export const DISHES: Dish[] = [
     description: 'Pâte ultra-fine, crème fraîche, oignons et lardons cuits au feu de bois. Parfait après la route Paris–Strasbourg.',
     wikiTitle: 'Flammekueche',
     priceRange: '12–16 €',
+    containsPork: true,
+    porkFreeOption: 'Version traditionnelle « gratinée / munster » ou aux champignons sans lardons (très courante en Alsace).',
   },
   {
     id: 'choucroute-garnie',
@@ -26,6 +28,8 @@ export const DISHES: Dish[] = [
     description: 'Chou fermenté mijoté avec saucisses de Strasbourg, lard et pommes de terre. Idéal en plein hiver.',
     wikiTitle: 'Choucroute garnie',
     priceRange: '16–22 €',
+    containsPork: true,
+    porkFreeOption: 'Choucroute de la mer (poissons blancs, saumon fumé, Saint-Jacques) — grand classique alsacien sans porc !',
   },
   {
     id: 'bretzel',
@@ -39,6 +43,8 @@ export const DISHES: Dish[] = [
     description: 'Incontournable de pause rapide en Allemagne, souvent accompagné d’une saucisse grillée au curry.',
     wikiTitle: 'Currywurst',
     priceRange: '4–7 €',
+    containsPork: true,
+    porkFreeOption: 'Bretzel pur au beurre/sel (100 % sans porc) ou Currywurst de bœuf/volaille (« Rind » / « Geflügel »).',
   },
   {
     id: 'svickova',
@@ -52,6 +58,8 @@ export const DISHES: Dish[] = [
     description: 'Plat national tchèque : bœuf braisé nappé d’une sauce onctueuse aux légumes racines, servi avec knedlíky.',
     wikiTitle: 'Svíčková',
     priceRange: '10–15 €',
+    containsPork: false,
+    porkFreeOption: 'Recette traditionnelle au bœuf (vérifiez simplement qu’elle n’est pas lardée).',
   },
   {
     id: 'trdelnik',
@@ -65,6 +73,7 @@ export const DISHES: Dish[] = [
     description: 'Pâte enroulée sur une broche, dorée sur braises et roulée dans le sucre et la cannelle. Reine des marchés de Noël.',
     wikiTitle: 'Trdelník',
     priceRange: '4–6 €',
+    containsPork: false,
   },
   {
     id: 'gulaska',
@@ -78,6 +87,8 @@ export const DISHES: Dish[] = [
     description: 'Ragoût de bœuf épais servi directement dans une miche de pain creusée — on mange le bol à la fin !',
     wikiTitle: 'Goulash',
     priceRange: '8–12 €',
+    containsPork: false,
+    porkFreeOption: 'Choisissez toujours la version « hovězí » (bœuf) plutôt que « vepřový » (porc).',
   },
   {
     id: 'wiener-schnitzel',
@@ -91,6 +102,8 @@ export const DISHES: Dish[] = [
     description: 'Fine escalope de veau panée dorée au beurre, servie avec salade de pommes de terre et citron.',
     wikiTitle: 'Escalope viennoise',
     priceRange: '16–24 €',
+    containsPork: false,
+    porkFreeOption: 'La vraie recette viennoise est au VEAU (« Kalb ») ou au poulet (« Huhn »). Évitez « vom Schwein » (porc).',
   },
   {
     id: 'sachertorte',
@@ -104,6 +117,7 @@ export const DISHES: Dish[] = [
     description: 'Icône des cafés viennois : biscuit chocolat dense, fine couche de confiture d’abricot et glaçage miroir.',
     wikiTitle: 'Sachertorte',
     priceRange: '6–9 €',
+    containsPork: false,
   },
   {
     id: 'apfelstrudel',
@@ -117,6 +131,7 @@ export const DISHES: Dish[] = [
     description: 'Pâte très fine garnie de pommes, cannelle et raisins secs, souvent servie avec de la sauce vanille chaude.',
     wikiTitle: 'Apfelstrudel',
     priceRange: '5–8 €',
+    containsPork: false,
   },
   {
     id: 'halusky',
@@ -130,6 +145,8 @@ export const DISHES: Dish[] = [
     description: 'Plat national slovaque : petits gnocchis de pomme de terre nappés de fromage de brebis crémeux (bryndza) et lardons.',
     wikiTitle: 'Bryndzové halušky',
     priceRange: '9–14 €',
+    containsPork: true,
+    porkFreeOption: 'Demandez « bez slaniny » (sans lardons) : les halušky au fromage bryndza pur sont tout aussi authentiques !',
   },
   {
     id: 'kapustnica',
@@ -143,6 +160,8 @@ export const DISHES: Dish[] = [
     description: 'Soupe traditionnelle de Noël à la choucroute, champignons séchés, saucisse fumée et parfois pruneaux.',
     wikiTitle: 'Kapustnica',
     priceRange: '5–8 €',
+    containsPork: true,
+    porkFreeOption: 'Demandez la « pôstna kapustnica » (version traditionnelle de la veille de Noël aux champignons, 100 % sans viande/porc).',
   },
   {
     id: 'goulash',
@@ -156,6 +175,8 @@ export const DISHES: Dish[] = [
     description: 'Le plat hongrois par excellence : bœuf mijoté, pommes de terre et paprika doux. Parfait par temps froid.',
     wikiTitle: 'Goulash',
     priceRange: '8–13 €',
+    containsPork: false,
+    porkFreeOption: 'La recette authentique hongroise est au bœuf (« marha »).',
   },
   {
     id: 'langos',
@@ -169,6 +190,7 @@ export const DISHES: Dish[] = [
     description: 'Pâte levée frite, garnie de crème aigre (tejföl) et fromage râpé. Star des marchés de Budapest.',
     wikiTitle: 'Lángos',
     priceRange: '4–6 €',
+    containsPork: false,
   },
   {
     id: 'kurtoskalacs',
@@ -182,6 +204,7 @@ export const DISHES: Dish[] = [
     description: 'L’ancêtre du trdelník : brioche caramélisée à la braise roulée dans la noix, vanille ou cannelle.',
     wikiTitle: 'Kürtőskalács',
     priceRange: '4–6 €',
+    containsPork: false,
   },
   {
     id: 'strukli',
@@ -195,6 +218,7 @@ export const DISHES: Dish[] = [
     description: 'Spécialité réconfortante de Zagreb : pâte fine farcie de fromage blanc et crème, gratinée au four.',
     wikiTitle: 'Zagorski štrukli',
     priceRange: '7–11 €',
+    containsPork: false,
   },
   {
     id: 'cevapi',
@@ -208,6 +232,8 @@ export const DISHES: Dish[] = [
     description: 'Petits bâtonnets de viande grillée servis dans un pain plat (lepinja) avec oignons crus et ajvar (poivrons).',
     wikiTitle: 'Ćevapi',
     priceRange: '8–12 €',
+    containsPork: true,
+    porkFreeOption: 'Commandez des « sarajevski » ou « travnički ćevapi » : traditionnellement 100 % bœuf/agneau, sans porc !',
   },
   {
     id: 'kremna-rezina',
@@ -221,6 +247,7 @@ export const DISHES: Dish[] = [
     description: 'Généreux carré de crème pâtissière vanille et chantilly entre deux fines couches feuilletées.',
     wikiTitle: 'Kremšnita',
     priceRange: '4–6 €',
+    containsPork: false,
   },
   {
     id: 'carniolan-sausage',
@@ -234,6 +261,8 @@ export const DISHES: Dish[] = [
     description: 'Saucisse fumée typiquement slovène, servie chaude avec moutarde, raifort et pain frais.',
     wikiTitle: 'Kranjska klobasa',
     priceRange: '6–9 €',
+    containsPork: true,
+    porkFreeOption: 'Alternative locale sans porc : « štruklji » (rouleaux de pâte au fromage frais ou noix) ou « goveja juha » (bouillon de bœuf).',
   },
   {
     id: 'cicchetti',
@@ -247,6 +276,8 @@ export const DISHES: Dish[] = [
     description: 'Petites bouchées sur pain grillé (morue crémée, sardines, légumes) servies dans les bàcari.',
     wikiTitle: 'Cicchetti',
     priceRange: '2–4 € / pièce',
+    containsPork: false,
+    porkFreeOption: 'Les grands classiques « baccalà mantecato » (morue) et « sarde in saor » (sardines) sont 100 % poisson !',
   },
   {
     id: 'risotto-milanese',
@@ -260,6 +291,8 @@ export const DISHES: Dish[] = [
     description: 'Risotto crémeux doré au safran et au parmesan. Classique lombard par excellence.',
     wikiTitle: 'Risotto alla milanese',
     priceRange: '14–20 €',
+    containsPork: false,
+    porkFreeOption: 'Recette traditionnelle au beurre, safran, bouillon de bœuf/légumes et parmesan (sans porc).',
   },
   {
     id: 'panettone',
@@ -273,6 +306,7 @@ export const DISHES: Dish[] = [
     description: 'Gâteau aérien aux raisins secs et fruits confits, né à Milan — incontournable des fêtes !',
     wikiTitle: 'Panettone',
     priceRange: '5–8 € (part)',
+    containsPork: false,
   },
   {
     id: 'rosti',
@@ -286,6 +320,8 @@ export const DISHES: Dish[] = [
     description: 'Pommes de terre râpées et dorées au beurre, souvent servies avec émincé de veau à la zurichoise.',
     wikiTitle: 'Rösti',
     priceRange: '18–26 €',
+    containsPork: false,
+    porkFreeOption: 'Grand classique suisse au veau (« Zürcher Geschnetzeltes ») ou œuf/fromage — demandez sans lardons.',
   },
   {
     id: 'fondue-suisse',
@@ -299,5 +335,6 @@ export const DISHES: Dish[] = [
     description: 'Gruyère AOP et Vacherin fribourgeois fondus au vin blanc — le réconfort alpin ultime en janvier !',
     wikiTitle: 'Fondue suisse',
     priceRange: '24–32 €',
+    containsPork: false,
   },
 ];

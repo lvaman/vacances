@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, UtensilsCrossed } from 'lucide-react';
+import { ArrowLeft, UtensilsCrossed, Leaf, Info } from 'lucide-react';
 import { DISHES } from '../data/gastronomyData';
 import type { CountryCode } from '../types';
 import WikiPhoto from '../components/WikiPhoto';
@@ -21,7 +21,13 @@ const FILTERS: { code: CountryCode | 'ALL'; label: string }[] = [
 
 export default function GastronomyPage() {
   const [filter, setFilter] = useState<CountryCode | 'ALL'>('ALL');
-  const shown = filter === 'ALL' ? DISHES : DISHES.filter((d) => d.countryCode === filter);
+  const [porkFreeOnly, setPorkFreeOnly] = useState(false);
+
+  const shown = DISHES.filter((d) => {
+    if (filter !== 'ALL' && d.countryCode !== filter) return false;
+    if (porkFreeOnly && d.containsPork) return false;
+    return true;
+  });
 
   return (
     <main className="animate-panel-in mx-auto max-w-5xl px-4 py-6 pb-20 sm:px-6">
@@ -32,14 +38,31 @@ export default function GastronomyPage() {
         <ArrowLeft className="h-3.5 w-3.5" />
         Retour à la carte
       </Link>
-      <h1 className="flex items-center gap-2 font-display text-2xl font-bold text-slate-900 sm:text-3xl">
-        <UtensilsCrossed className="h-6 w-6 text-rose-500" />
-        Plats locaux du road trip
-      </h1>
-      <p className="mt-1 text-sm text-slate-600">
-        Pour reconnaître les spécialités sur la carte du restaurant ! Les photos se chargent à la
-        demande depuis Wikipédia.
-      </p>
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className="flex items-center gap-2 font-display text-2xl font-bold text-slate-900 sm:text-3xl">
+            <UtensilsCrossed className="h-6 w-6 text-rose-500" />
+            Plats locaux du road trip
+          </h1>
+          <p className="mt-1 text-sm text-slate-600">
+            Recettes traditionnelles + version sans porc pour chaque pays, avec photos Wikipédia
+            chargées à la demande.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setPorkFreeOnly((v) => !v)}
+          className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold shadow-xs transition ${
+            porkFreeOnly
+              ? 'bg-emerald-600 text-white hover:bg-emerald-700'
+              : 'border border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100'
+          }`}
+        >
+          <Leaf className="h-3.5 w-3.5" />
+          {porkFreeOnly ? 'Affichage : sans porc uniquement' : 'Filtrer : sans porc'}
+        </button>
+      </div>
 
       <div className="no-scrollbar mt-4 flex gap-1.5 overflow-x-auto pb-1">
         {FILTERS.map((f) => (
@@ -74,13 +97,36 @@ export default function GastronomyPage() {
                   {dish.priceRange}
                 </span>
               </div>
-              <h2 className="mt-1.5 text-base font-bold text-slate-900">{dish.localName}</h2>
+
+              <div className="mt-1.5 flex items-start justify-between gap-2">
+                <h2 className="text-base font-bold text-slate-900">{dish.localName}</h2>
+                {dish.containsPork ? (
+                  <span className="shrink-0 rounded-full bg-rose-50 px-2 py-0.5 text-[10px] font-bold text-rose-700 ring-1 ring-rose-200">
+                    Porc classique
+                  </span>
+                ) : (
+                  <span className="shrink-0 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700 ring-1 ring-emerald-200">
+                    Sans porc
+                  </span>
+                )}
+              </div>
+
               <div className="text-xs font-medium text-slate-500">
                 {dish.name} · {dish.type}
               </div>
               <p className="mt-2 flex-1 text-xs leading-relaxed text-slate-600">
                 {dish.description}
               </p>
+
+              {dish.porkFreeOption && (
+                <div className="mt-3 flex items-start gap-1.5 rounded-xl bg-emerald-50/90 p-2.5 text-[11px] leading-snug text-emerald-900">
+                  <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600" />
+                  <span>
+                    <strong className="font-bold">Version sans porc : </strong>
+                    {dish.porkFreeOption}
+                  </span>
+                </div>
+              )}
             </div>
           </article>
         ))}

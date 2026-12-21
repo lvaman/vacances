@@ -370,12 +370,28 @@ export default function CityDetailPage() {
                   className="h-auto w-28 shrink-0 sm:w-36"
                 />
                 <div className="p-3.5">
-                  <div className="text-[10px] font-bold uppercase text-amber-700">
-                    {dish.type} · {dish.priceRange}
+                  <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-bold uppercase text-amber-700">
+                    <span>
+                      {dish.type} · {dish.priceRange}
+                    </span>
+                    {dish.containsPork ? (
+                      <span className="rounded-full bg-rose-50 px-1.5 py-0.5 text-[9px] text-rose-700">
+                        Porc classique
+                      </span>
+                    ) : (
+                      <span className="rounded-full bg-emerald-50 px-1.5 py-0.5 text-[9px] text-emerald-700">
+                        Sans porc
+                      </span>
+                    )}
                   </div>
-                  <h3 className="text-sm font-bold text-slate-900">{dish.localName}</h3>
+                  <h3 className="mt-0.5 text-sm font-bold text-slate-900">{dish.localName}</h3>
                   <div className="text-xs font-medium text-slate-500">{dish.name}</div>
                   <p className="mt-1 text-xs leading-relaxed text-slate-600">{dish.description}</p>
+                  {dish.porkFreeOption && (
+                    <p className="mt-1.5 rounded-lg bg-emerald-50 px-2 py-1 text-[11px] text-emerald-900">
+                      <strong>Sans porc :</strong> {dish.porkFreeOption}
+                    </p>
+                  )}
                 </div>
               </div>
             ))}

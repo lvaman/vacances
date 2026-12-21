@@ -88,6 +88,8 @@ export interface Dish {
   description: string;
   wikiTitle: string;
   priceRange: string;
+  containsPork?: boolean; // true si la recette classique contient souvent du porc
+  porkFreeOption?: string; // alternative traditionnelle sans porc
 }
 
 export interface Phrase {
