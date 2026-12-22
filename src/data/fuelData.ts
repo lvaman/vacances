@@ -31,14 +31,16 @@ export const FUEL_DATA: FuelCountryInfo[] = [
     sp95EurPerL: 1.93,
     rank: 9,
     rating: 'avoid',
-    shortLabel: 'À éviter',
-    advice: 'À éviter, surtout sur autoroute où les prix sont fortement majorés. Complément 500 km possible à Kehl.',
-    highwayWarning: 'Quittez l’Autobahn (Autohof ou ville) : jusqu’à -0,35 €/L d’écart !',
+    shortLabel: 'Moy. élevée · bon plan Kehl',
+    advice:
+      'Autoroutes très chères (~1,93 €/L en moyenne nationale), MAIS bon plan frontalier à Kehl : la station indépendante Markenfreie Tankstelle descend autour de ~1,50 €/L !',
+    highwayWarning:
+      'Quittez absolument l’Autobahn (Autohof ou station indépendante en ville) : jusqu’à -0,40 €/L d’écart !',
     externalLinks: [
       {
         label: 'Clever-Tanken — Kehl (77694, r=5 km)',
         url: 'https://www.clever-tanken.de/tankstelle_liste?lat=48.5728929144533&lon=7.81097682374022&ort=77694+Kehl&spritsorte=5&r=5',
-        note: 'Votre lien direct pour l’appoint 500 km à Kehl',
+        note: 'Pour vérifier Markenfreie Tankstelle et les prix en direct à Kehl',
       },
     ],
     zoneCenter: [49.0, 9.8],

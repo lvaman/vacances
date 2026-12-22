@@ -276,11 +276,17 @@ export default function CityDetailPage() {
             </div>
             <div className="flex items-baseline gap-2">
               <span className="text-2xl font-bold text-slate-900">
-                {fuel.sp95EurPerL.toFixed(2).replace('.', ',')} €
+                {city.slug === 'kehl' ? '~1,50 €' : `${fuel.sp95EurPerL.toFixed(2).replace('.', ',')} €`}
               </span>
-              <span className="text-xs text-slate-500">/ litre (moy.)</span>
+              <span className="text-xs text-slate-500">
+                {city.slug === 'kehl' ? '/ L (Markenfreie Kehl)' : '/ litre (moy. pays)'}
+              </span>
             </div>
-            <p className="mt-2 text-xs leading-relaxed text-slate-600">{fuel.advice}</p>
+            <p className="mt-2 text-xs leading-relaxed text-slate-600">
+              {city.slug === 'kehl'
+                ? 'Bon plan frontalier : alors que la moyenne autoroute allemande est ~1,93 €/L, les stations indépendantes comme Markenfreie Tankstelle à Kehl descendent vers ~1,50 €/L ! Vérifiez sur Clever-Tanken.'
+                : fuel.advice}
+            </p>
             <div className="mt-3 flex flex-col gap-1.5">
               {fuel.externalLinks.map((lnk) => (
                 <a
@@ -466,14 +472,17 @@ export default function CityDetailPage() {
           <div className="mb-3 flex items-center justify-between">
             <h2 className="flex items-center gap-2 font-display text-lg font-bold text-slate-900">
               <Languages className="h-5 w-5 text-indigo-600" />
-              Mots utiles ({langGuide.language})
+              Tous les mots utiles ({langGuide.language} · {langGuide.phrases.length})
             </h2>
             <Link to="/langues" className="text-xs font-semibold text-indigo-700 hover:underline">
-              Guide complet →
+              Autres langues →
             </Link>
           </div>
+          <p className="mb-3 rounded-xl bg-indigo-50/70 px-3 py-2 text-xs text-indigo-900">
+            <strong>Prononciation & écriture :</strong> {langGuide.alphabetNote}
+          </p>
           <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-            {langGuide.phrases.slice(0, 3).map((p) => (
+            {langGuide.phrases.map((p) => (
               <div key={p.fr} className="rounded-xl bg-slate-50 p-3">
                 <div className="text-[11px] font-semibold text-slate-500">{p.fr}</div>
                 <div className="mt-0.5 text-sm font-bold text-slate-900">{p.local}</div>
