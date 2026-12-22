@@ -59,7 +59,7 @@ export default function WeatherPage() {
           return (
             <article
               key={city.id}
-              className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs"
+              className="min-w-0 overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs"
             >
               <div className="mb-3 flex items-center justify-between">
                 <Link to={`/${city.slug}`} className="group flex items-center gap-2">

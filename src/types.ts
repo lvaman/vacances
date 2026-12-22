@@ -45,6 +45,7 @@ export interface Attraction {
   tip: string;
   wikiTitle: string;
   mapsQuery: string;
+  coords?: [number, number]; // [lat, lng] pour la mini-carte ville
 }
 
 export interface CityDetail {

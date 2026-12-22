@@ -54,7 +54,7 @@ export default function AppHeader() {
     (location.pathname === '/' ? NAV_ITEMS[0] : null);
 
   return (
-    <header className="sticky top-0 z-40 h-14 w-full border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
+    <header className="sticky top-0 z-[1100] h-14 w-full border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
       <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-2 px-3 sm:px-5">
         {/* Brand */}
         <Link
@@ -126,7 +126,7 @@ export default function AppHeader() {
           </button>
 
           {open && (
-            <div className="animate-panel-in absolute right-0 top-12 z-50 w-[min(92vw,340px)] overflow-hidden rounded-2xl border border-slate-200 bg-white/98 shadow-2xl backdrop-blur-xl">
+            <div className="animate-panel-in fixed right-3 left-3 top-[3.75rem] z-[1200] max-h-[calc(100dvh-4.75rem)] overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-2xl sm:left-auto sm:w-[340px]">
               <div className="border-b border-slate-100 bg-slate-50/80 px-4 py-2.5">
                 <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                   <Sparkles className="h-3 w-3 text-amber-500" />

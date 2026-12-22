@@ -22,6 +22,7 @@ import { FUEL_DATA, RATING_STYLES } from '../data/fuelData';
 import { fetchCityWeather, fetchHistoricalDay, weatherCodeToFr } from '../utils/weatherApi';
 import type { WeatherDay } from '../types';
 import WikiPhoto from '../components/WikiPhoto';
+import CityMiniMap from '../components/CityMiniMap';
 
 export default function CityDetailPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -84,7 +85,7 @@ export default function CityDetailPage() {
   const prevCity = CITIES[(currentIdx - 1 + CITIES.length) % CITIES.length];
 
   return (
-    <main className="animate-panel-in mx-auto max-w-5xl px-4 py-6 pb-20 sm:px-6">
+    <main className="animate-panel-in mx-auto max-w-5xl overflow-x-clip px-4 py-6 pb-20 sm:px-6">
       {/* Top back bar */}
       <div className="mb-4 flex items-center justify-between gap-2">
         <Link
@@ -185,8 +186,8 @@ export default function CityDetailPage() {
 
       {/* Weather + Fuel row */}
       <div className="mt-6 grid gap-4 md:grid-cols-3">
-        {/* Weather card */}
-        <section className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs md:col-span-2">
+        {/* Weather card (min-w-0 prevents horizontal page overflow on mobile!) */}
+        <section className="min-w-0 overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs md:col-span-2">
           <div className="mb-3 flex items-center justify-between">
             <h2 className="flex items-center gap-2 text-sm font-bold text-slate-900">
               <CloudSnow className="h-4 w-4 text-sky-600" />
@@ -297,6 +298,13 @@ export default function CityDetailPage() {
           </section>
         )}
       </div>
+
+      {/* Interactive city mini-map with circular photo markers */}
+      {detail && detail.attractions.some((a) => a.coords) && (
+        <section className="mt-8">
+          <CityMiniMap city={city} attractions={detail.attractions} />
+        </section>
+      )}
 
       {/* Attractions with lazy Wikipedia photos */}
       {detail && detail.attractions.length > 0 && (

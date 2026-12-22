@@ -421,7 +421,7 @@ export default function MapView() {
   };
 
   return (
-    <div className="relative flex h-[calc(100vh-3.5rem)] w-full flex-col overflow-hidden bg-slate-200">
+    <div className="map-shell relative flex w-full flex-col overflow-hidden bg-slate-200">
       {/* Map canvas */}
       <div ref={mapElRef} className="h-full w-full" />
 

@@ -13,6 +13,13 @@
     height: 100%;
     font-family: var(--font-sans);
     overscroll-behavior: none;
+    overflow-x: clip;
+  }
+
+  /* Dynamic viewport height helper for mobile browsers (iOS Safari / Chrome bar) */
+  .map-shell {
+    height: calc(100vh - 3.5rem);
+    height: calc(100dvh - 3.5rem);
   }
 
   .font-display {

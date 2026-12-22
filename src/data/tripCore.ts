@@ -74,6 +74,22 @@ export const CITIES: CitySummary[] = [
     defaultTempC: { min: 0, max: 5, desc: 'Frais au bord du Rhin' },
   },
   {
+    id: 'nuremberg',
+    slug: 'nuremberg',
+    name: 'Nuremberg (Stop)',
+    country: 'Allemagne',
+    countryCode: 'DE',
+    flag: '🇩🇪',
+    coords: [49.4521, 11.0767], // Hauptmarkt
+    role: 'etape',
+    datesLabel: '22 déc. (stop)',
+    visitDates: ['2026-12-22'],
+    tagline: 'L’un des plus célèbres marchés de Noël d’Europe (Christkindlesmarkt)',
+    color: '#b45309',
+    wikiTitle: 'Nuremberg',
+    defaultTempC: { min: -2, max: 3, desc: 'Hivernal, magie de Noël' },
+  },
+  {
     id: 'prague',
     slug: 'prague',
     name: 'Prague',
@@ -338,25 +354,47 @@ export const ROUTE_LEGS: RouteLeg[] = [
     date: '2026-12-22',
     dateLabel: 'Mar 22 déc.',
     fromId: 'kehl',
-    toId: 'prague',
-    title: 'Kehl → Prague',
-    distanceKm: 615,
-    durationTollsMin: 365,
-    durationNoTollsMin: 470,
-    tollsNote: 'Autobahn DE gratuite + e-vignette CZ 10 j (edalnice.cz)',
-    tollCostEur: '~11 € (vignette CZ 270 CZK)',
-    borderCrossings: ['🇩🇪 DE → 🇨🇿 CZ'],
-    fuelTip: 'Évitez l’autoroute allemande ; plein COMPLET en Tchéquie (1,54 €/L) !',
+    toId: 'nuremberg',
+    title: 'Kehl → Nuremberg (stop)',
+    distanceKm: 315,
+    durationTollsMin: 185,
+    durationNoTollsMin: 245,
+    tollsNote: 'Autobahn DE (A5/A6) gratuite',
+    tollCostEur: '0 €',
+    borderCrossings: [],
+    fuelTip: 'Évitez l’autoroute allemande (~1,93 €/L) ; pause marché de Noël au Hauptmarkt !',
     waypoints: [
       [48.5729, 7.811],
       [49.01, 8.4],
       [49.14, 9.22],
-      [49.45, 11.08],
+      [49.4521, 11.0767],
+    ],
+    color: '#b45309',
+    isSpecialDay: "Aujourd'hui",
+  },
+  {
+    id: 'leg-4b',
+    dayNumber: 2,
+    date: '2026-12-22',
+    dateLabel: 'Mar 22 déc.',
+    fromId: 'nuremberg',
+    toId: 'prague',
+    title: 'Nuremberg → Prague',
+    distanceKm: 300,
+    durationTollsMin: 185,
+    durationNoTollsMin: 235,
+    tollsNote: 'Autobahn DE gratuite + e-vignette CZ 10 j (edalnice.cz)',
+    tollCostEur: '~11 € (vignette CZ 270 CZK)',
+    borderCrossings: ['🇩🇪 DE → 🇨🇿 CZ'],
+    fuelTip: 'Plein COMPLET dès l’entrée en Tchéquie hors autoroute (1,54 €/L) !',
+    waypoints: [
+      [49.4521, 11.0767],
       [49.65, 12.6],
       [49.74, 13.38],
       [50.0875, 14.4213],
     ],
     color: '#dc2626',
+    isSpecialDay: "Aujourd'hui",
   },
   {
     id: 'leg-5',
@@ -694,7 +732,11 @@ export function getCurrentLegId(now: Date = new Date()): string | 'all' {
   if (iso < TRIP_START_DATE || iso > TRIP_END_DATE) return 'all';
 
   if (iso === '2026-12-21') return hour < 11 ? 'leg-1' : 'leg-2';
-  if (iso === '2026-12-22') return hour < 10 ? 'leg-3' : 'leg-4';
+  if (iso === '2026-12-22') {
+    if (hour < 9) return 'leg-3';
+    if (hour < 14) return 'leg-4';
+    return 'leg-4b';
+  }
   if (iso === '2026-12-28') return hour < 13 ? 'leg-6' : 'leg-7';
   if (iso === '2026-12-31') return hour < 14 ? 'leg-9' : 'leg-10';
   if (iso === '2027-01-03') {
