@@ -79,7 +79,21 @@ export default function CityDetailPage() {
   );
   const savoryDishes = cityDishes.filter((d) => d.type !== 'Dessert' && d.type !== 'Boisson');
   const dessertDishes = cityDishes.filter((d) => d.type === 'Dessert' || d.type === 'Boisson');
-  const langGuide = LANGUAGE_GUIDES.find((g) => g.countryCode === city.countryCode);
+  const langCodeMap: Record<string, string> = {
+    DE: 'DE',
+    AT: 'DE',
+    CH: 'DE',
+    CZ: 'CZ',
+    SK: 'SK',
+    HU: 'HU',
+    HR: 'HR',
+    SI: 'SI',
+    IT: 'IT',
+  };
+  const targetLang = langCodeMap[city.countryCode];
+  const langGuide = targetLang
+    ? LANGUAGE_GUIDES.find((g) => g.countryCode === targetLang)
+    : undefined;
   const currentIdx = CITIES.findIndex((c) => c.id === city.id);
   const nextCity = CITIES[(currentIdx + 1) % CITIES.length];
   const prevCity = CITIES[(currentIdx - 1 + CITIES.length) % CITIES.length];

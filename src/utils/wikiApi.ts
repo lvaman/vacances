@@ -8,7 +8,10 @@ export interface WikiSummary {
   url: string;
 }
 
-async function queryWiki(lang: 'fr' | 'en' | 'cs', wikiTitle: string): Promise<WikiSummary | null> {
+async function queryWiki(
+  lang: 'fr' | 'en' | 'cs' | 'de',
+  wikiTitle: string
+): Promise<WikiSummary | null> {
   try {
     const encoded = encodeURIComponent(wikiTitle.replace(/ /g, '_'));
     const res = await fetch(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encoded}`);
@@ -26,7 +29,7 @@ async function queryWiki(lang: 'fr' | 'en' | 'cs', wikiTitle: string): Promise<W
 }
 
 export async function fetchWikiSummary(wikiTitle: string): Promise<WikiSummary | null> {
-  const cacheKey = `wiki-v3:${wikiTitle}`;
+  const cacheKey = `wiki-v4:${wikiTitle}`;
   const cached = getCached<WikiSummary | 'none'>(cacheKey);
   if (cached) return cached === 'none' ? null : cached;
 
@@ -43,6 +46,13 @@ export async function fetchWikiSummary(wikiTitle: string): Promise<WikiSummary |
     return en;
   }
 
+  // Fallback to DE Wikipedia (fixes Austrian/German products like Almdudler, Frittatensuppe, etc.)
+  const de = await queryWiki('de', wikiTitle);
+  if (de?.thumbnail) {
+    setCached(cacheKey, de, 60 * 24 * 3);
+    return de;
+  }
+
   // Fallback to CS Wikipedia (fixes Czech iconic products like Pribináček)
   const cs = await queryWiki('cs', wikiTitle);
   if (cs?.thumbnail) {
@@ -50,7 +60,7 @@ export async function fetchWikiSummary(wikiTitle: string): Promise<WikiSummary |
     return cs;
   }
 
-  const best = fr || en || cs;
+  const best = fr || en || de || cs;
   if (best) {
     setCached(cacheKey, best, 60 * 24 * 3);
     return best;
