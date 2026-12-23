@@ -8,7 +8,7 @@ export interface WikiSummary {
   url: string;
 }
 
-async function queryWiki(lang: 'fr' | 'en', wikiTitle: string): Promise<WikiSummary | null> {
+async function queryWiki(lang: 'fr' | 'en' | 'cs', wikiTitle: string): Promise<WikiSummary | null> {
   try {
     const encoded = encodeURIComponent(wikiTitle.replace(/ /g, '_'));
     const res = await fetch(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encoded}`);
@@ -26,7 +26,7 @@ async function queryWiki(lang: 'fr' | 'en', wikiTitle: string): Promise<WikiSumm
 }
 
 export async function fetchWikiSummary(wikiTitle: string): Promise<WikiSummary | null> {
-  const cacheKey = `wiki-v2:${wikiTitle}`;
+  const cacheKey = `wiki-v3:${wikiTitle}`;
   const cached = getCached<WikiSummary | 'none'>(cacheKey);
   if (cached) return cached === 'none' ? null : cached;
 
@@ -43,7 +43,14 @@ export async function fetchWikiSummary(wikiTitle: string): Promise<WikiSummary |
     return en;
   }
 
-  const best = fr || en;
+  // Fallback to CS Wikipedia (fixes Czech iconic products like Pribináček)
+  const cs = await queryWiki('cs', wikiTitle);
+  if (cs?.thumbnail) {
+    setCached(cacheKey, cs, 60 * 24 * 3);
+    return cs;
+  }
+
+  const best = fr || en || cs;
   if (best) {
     setCached(cacheKey, best, 60 * 24 * 3);
     return best;

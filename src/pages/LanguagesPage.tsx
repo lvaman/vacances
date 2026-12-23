@@ -84,6 +84,26 @@ export default function LanguagesPage() {
             </div>
           ))}
         </div>
+
+        {active.numbers && (
+          <div className="mt-6 border-t border-slate-100 pt-5">
+            <h3 className="mb-3 text-sm font-bold text-slate-900">
+              Compter de 1 à 10 ({active.language})
+            </h3>
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
+              {active.numbers.map((n) => (
+                <div
+                  key={n.num}
+                  className="rounded-xl border border-slate-100 bg-indigo-50/40 p-2.5 text-center"
+                >
+                  <div className="text-[11px] font-bold text-indigo-600">{n.num}</div>
+                  <div className="text-sm font-bold text-slate-900">{n.local}</div>
+                  <div className="text-[10px] italic text-slate-500">/{n.pronunciation}/</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </section>
     </main>
   );

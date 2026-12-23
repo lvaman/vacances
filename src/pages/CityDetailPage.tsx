@@ -490,6 +490,26 @@ export default function CityDetailPage() {
               </div>
             ))}
           </div>
+
+          {langGuide.numbers && (
+            <div className="mt-5 border-t border-slate-100 pt-4">
+              <h3 className="mb-2.5 text-xs font-bold uppercase tracking-wide text-slate-500">
+                Compter de 1 à 10
+              </h3>
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
+                {langGuide.numbers.map((n) => (
+                  <div
+                    key={n.num}
+                    className="rounded-xl bg-indigo-50/60 p-2 text-center"
+                  >
+                    <span className="text-[10px] font-bold text-indigo-600">{n.num}</span>
+                    <div className="text-sm font-bold text-slate-900">{n.local}</div>
+                    <div className="text-[10px] italic text-slate-500">/{n.pronunciation}/</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </section>
       )}
     </main>

@@ -108,6 +108,7 @@ export interface LanguageGuide {
   flag: string;
   alphabetNote: string;
   phrases: Phrase[];
+  numbers?: { num: number; local: string; pronunciation: string }[];
 }
 
 export interface WeatherDay {
