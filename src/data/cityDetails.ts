@@ -239,6 +239,24 @@ export const CITY_DETAILS: Record<string, CityDetail> = {
       { name: 'Parc Letná', category: 'Balade', duration: '1h', tip: 'Vue carte postale sur les cinq ponts de la Vltava.', wikiTitle: 'Parc Letná', mapsQuery: 'Letná Park Prague', coords: [50.0947, 14.4158] },
     ],
   },
+  brno: {
+    slug: 'brno',
+    description:
+      'Capitale de la Moravie et deuxième ville de Tchéquie ! Stop déjeuner parfait à mi-chemin entre Prague et Vienne le 24 décembre.',
+    historyNote:
+      'Ville universitaire dynamique célèbre pour son architecture fonctionnaliste (Villa Tugendhat, UNESCO), ses cafés originaux et sa place du marché aux choux (Zelný trh).',
+    christmasNote: 'Marché de Noël chaleureux sur náměstí Svobody et Zelný trh avec son horloge astronomique noire unique.',
+    transportTip: 'Sur l’autoroute D1 (vignette CZ déjà active) ; parking proche du centre piéton.',
+    currency: 'Couronne tchèque (CZK) — 1 € ≈ 25 CZK',
+    plugAndTip: 'Prise type E · Dernière chance de faire le plein tchèque (1,54 €/L) avant l’Autriche !',
+    neighborhoods: ['Náměstí Svobody', 'Zelný trh', 'Petrov'],
+    emergencyNote: '112',
+    attractions: [
+      { name: 'Cathédrale Saint-Pierre-et-Paul', category: 'Monument', duration: '45 min', tip: 'Domine la colline Petrov avec ses deux flèches emblématiques.', wikiTitle: 'Brno', mapsQuery: 'Cathedral of St Peter and Paul Brno', coords: [49.1911, 16.6075] },
+      { name: 'Place náměstí Svobody & Horloge', category: 'Noël', duration: '30 min', tip: 'Cœur du marché de Noël et célèbre horloge astronomique moderne en granit noir.', wikiTitle: 'Brno', mapsQuery: 'namesti Svobody Brno', coords: [49.1951, 16.6083] },
+      { name: 'Zelný trh (Marché aux choux)', category: 'Balade', duration: '30 min', tip: 'Place baroque historique très animée en période de fêtes.', wikiTitle: 'Brno', mapsQuery: 'Zelny trh Brno', coords: [49.1925, 16.6089] },
+    ],
+  },
   vienne: {
     slug: 'vienne',
     description:
